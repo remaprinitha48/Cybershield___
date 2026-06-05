@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberShield — Autonomous Cybersecurity Platform & Institution</title>
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Awesome for Cyber/Neon Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Chart.js for Analytics Graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Google Fonts: Poppins (Headers) & Inter (UI/Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0A0E1A',
+              light: '#141E30',
+              card: 'rgba(20, 30, 48, 0.55)',
+              border: 'rgba(0, 243, 255, 0.15)'
+            },
+            cyber: {
+              cyan: '#00F0FF',
+              blue: '#3B82F6',
+              green: '#00FF66',
+              red: '#FF0055',
+              gold: '#FF9F00',
+              accent: 'rgba(0, 240, 255, 0.2)'
+            }
+          },
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0A0E1A;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    
+    /* Cyber/Neon grid overlay background */
+    .cyber-grid {
+      background-image: 
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Glassmorphism styling helpers */
+    .glass-card {
+      background: rgba(20, 30, 48, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 243, 255, 0.12);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+
+    .glass-input {
+      background: rgba(10, 14, 26, 0.65);
+      border: 1px solid rgba(0, 243, 255, 0.2);
+      color: #FFFFFF;
+      transition: all 0.3s ease;
+    }
+
+    .glass-input:focus {
+      border-color: #00F0FF;
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.35);
+      outline: none;
+    }
+
+    /* Neon glow button states */
+    .btn-cyan {
+      background: linear-gradient(135deg, #00F0FF 0%, #3B82F6 100%);
+      color: #0A0E1A;
+      font-weight: 700;
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.25);
+      transition: all 0.3s ease;
+    }
+    .btn-cyan:hover {
+      box-shadow: 0 0 25px rgba(0, 240, 255, 0.5);
+      transform: translateY(-1px);
+    }
+
+    /* Active navigation indicator highlight */
+    .nav-active {
+      background: linear-gradient(90deg, rgba(0, 240, 255, 0.15) 0%, transparent 100%);
+      border-left: 3px solid #00F0FF;
+      color: #00F0FF !important;
+    }
+
+    /* Custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(10, 14, 26, 0.8);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 243, 255, 0.3);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00F0FF;
+    }
+  </style>
+</head>
+<body class="text-gray-200 min-h-screen flex flex-col relative cyber-grid">
+
+  <!-- Glow effects behind layout elements -->
+  <div class="absolute top-10 left-1/4 w-[400px] h-[400px] rounded-full bg-cyan-500/5 blur-[120px] pointer-events-none z-0"></div>
+  <div class="absolute bottom-10 right-10 w-[300px] h-[300px] rounded-full bg-blue-500/5 blur-[100px] pointer-events-none z-0"></div>
+
+  <!-- Header / Top Navigation Bar -->
+  <header class="relative z-20 border-b border-navy-border bg-navy-light/75 backdrop-blur-md px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-500 flex items-center justify-center shadow-[0_0_15px_rgba(0,240,255,0.3)]">
+        <i class="fa-solid fa-shield-halved text-navy text-xl"></i>
+      </div>
+      <div>
+        <h1 class="font-poppins font-extrabold text-lg tracking-wider text-white leading-none">
+          CYBER<span class="text-cyber-cyan">SHIELD</span>
+        </h1>
+        <span class="text-[9px] uppercase tracking-widest text-gray-500 font-semibold leading-none">Security Range & Academy</span>
+      </div>
+    </div>
+
+    <!-- Right Side Status Icons -->
+    <div class="flex items-center gap-4">
+      <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-navy/80 border border-navy-border text-xs">
+        <span class="w-2.5 h-2.5 rounded-full bg-cyber-green animate-pulse"></span>
+        <span class="text-gray-400 font-medium">Autonomous Defense Layer Active</span>
+      </div>
+      <button onclick="toggleMobileSidebar()" class="lg:hidden w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white">
+        <i class="fa-solid fa-bars text-lg"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="flex-1 flex relative z-10 overflow-hidden">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar-nav" class="fixed lg:static top-[72px] bottom-0 left-0 w-64 glass-card border-r border-navy-border flex flex-col justify-between py-6 overflow-y-auto transform -translate-x-full lg:translate-x-0 transition-transform duration-300 z-30 lg:z-10 bg-navy/95 lg:bg-transparent">
+      <div class="flex flex-col gap-1.5 px-3">
+        <div class="px-4 py-2 text-[10px] font-extrabold uppercase tracking-widest text-gray-500 font-poppins">Navigation Portal</div>
+        
+        <button onclick="switchTab('landing')" id="nav-landing" class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold tracking-wide text-gray-400 hover:text-white transition-all text-left">
+          <i class="fa-solid fa-graduation-cap w-5"></i> University Portal
+        </button>
+        <button onclick="switchTab('dashboard')" id="nav-dashboard" class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold tracking-wide text-gray-400 hover:text-white transition-all text-left nav-active">
+          <i class="fa-solid fa-chart-line w-5"></i> Admin Dashboard
+        </button>
+        <button onclick="switchTab('analytics')" id="nav-analytics" class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold tracking-wide text-gray-400 hover:text-white transition-all text-left">
+          <i class="fa-solid fa-wave-square w-5"></i> Analytics & Intel
+        </button>
+        <button onclick="switchTab('firewall')" id="nav-firewall" class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold tracking-wide text-gray-400 hover:text-white transition-all text-left">
+          <i class="fa-solid fa-firewall w-5"></i> Firewall Policies
+        </button>
+        <button onclick="switchTab('servers')" id="nav-servers" class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold tracking-wide text-gray-400 hover:text-white transition-all text-left">
+          <i class="fa-solid fa-server w-5"></i> Server Clusters
+        </button>
+        <button onclick="switchTab('assistant')" id="nav-assistant" class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold tracking-wide text-gray-400 hover:text-white transition-all text-left">
+          <i class="fa-solid fa-microchip w-5"></i> CyberShield AI
+        </button>
+        <button onclick="switchTab('reports')" id="nav-reports" class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold tracking-wide text-gray-400 hover:text-white transition-all text-left">
+          <i class="fa-solid fa-file-shield w-5"></i> Security Reports
+        </button>
+        <button onclick="switchTab('users')" id="nav-users" class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold tracking-wide text-gray-400 hover:text-white transition-all text-left">
+          <i class="fa-solid fa-user-shield w-5"></i> User Directory
+        </button>
+        <button onclick="switchTab('settings')" id="nav-settings" class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold tracking-wide text-gray-400 hover:text-white transition-all text-left">
+          <i class="fa-solid fa-sliders w-5"></i> System Settings
+        </button>
+      </div>
+
+      <!-- Footer indicator inside navigation -->
+      <div class="px-6 border-t border-navy-border/50 pt-5 mt-5">
+        <div class="flex items-center gap-2 mb-2 text-xs font-semibold text-gray-500">
+          <i class="fa-solid fa-circle-nodes text-cyber-cyan"></i> API Endpoint Latency
+        </div>
+        <div class="text-[10px] font-mono text-cyber-green leading-none">12ms - Optimal Performance</div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 overflow-y-auto px-6 py-8 relative">
+      
+      <!-- ================= SECTION 1: UNIVERSITY PORTAL ================= -->
+      <section id="section-landing" class="hidden space-y-16">
+        <!-- Hero Section -->
+        <div class="relative overflow-hidden rounded-3xl p-8 md:p-12 glass-card bg-gradient-to-r from-navy-light to-navy/70">
+          <div class="relative z-10 max-w-3xl space-y-6">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-cyber-cyan/10 border border-cyber-cyan/30 text-cyber-cyan">
+              <i class="fa-solid fa-graduation-cap"></i> NSA CAE-CD National Center of Excellence
+            </span>
+            <h2 class="text-3xl md:text-5xl font-poppins font-extrabold text-white leading-tight">
+              Empowering Future Cyber Defenders of the Digital Era
+            </h2>
+            <p class="text-sm md:text-base text-gray-400 font-normal leading-relaxed">
+              CyberShield University bridges standard degree structures with hands-on exercises in cyber warfare ranges. Defend mission-critical infrastructure, run analytics models, and land corporate careers.
+            </p>
+            <div class="flex flex-wrap gap-4 pt-2">
+              <a href="#inquire-form" class="btn-cyan px-6 py-3 rounded-xl text-sm font-bold uppercase tracking-wider flex items-center gap-2">
+                Inquire Admissions <i class="fa-solid fa-arrow-right"></i>
+              </a>
+              <button onclick="showAlert('Demo Application Form has been launched! Check back during formal enrollment.')" class="px-6 py-3 rounded-xl text-sm font-bold border border-white/20 bg-white/5 hover:bg-white/10 hover:border-white/30 transition-all uppercase tracking-wider">
+                Apply Fall 2026
+              </button>
+            </div>
+          </div>
+          <div class="absolute right-0 bottom-0 top-0 w-1/3 hidden lg:flex items-center justify-center opacity-10 pointer-events-none">
+            <i class="fa-solid fa-shield-halved text-[280px] text-cyber-cyan"></i>
+          </div>
+        </div>
+
+        <!-- Academic Statistics Segment -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="glass-card rounded-2xl p-6 text-center">
+            <div class="w-12 h-12 rounded-xl bg-cyber-cyan/15 flex items-center justify-center mx-auto mb-4 border border-cyber-cyan/20">
+              <i class="fa-solid fa-user-graduate text-cyber-cyan text-xl"></i>
+            </div>
+            <div class="text-3xl font-poppins font-extrabold text-white mb-1">98.7%</div>
+            <div class="text-sm font-bold text-gray-400">Graduate Placement Rate</div>
+            <p class="text-xs text-gray-500 mt-2">Placed in corporate and government teams within 180 days.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 text-center">
+            <div class="w-12 h-12 rounded-xl bg-cyber-gold/15 flex items-center justify-center mx-auto mb-4 border border-cyber-gold/20">
+              <i class="fa-solid fa-hand-holding-dollar text-cyber-gold text-xl"></i>
+            </div>
+            <div class="text-3xl font-poppins font-extrabold text-white mb-1">$142,000</div>
+            <div class="text-sm font-bold text-gray-400">Average Starting Salary</div>
+            <p class="text-xs text-gray-500 mt-2">Ranked in the top 5% starting salaries for tech colleges.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 text-center">
+            <div class="w-12 h-12 rounded-xl bg-cyber-green/15 flex items-center justify-center mx-auto mb-4 border border-cyber-green/20">
+              <i class="fa-solid fa-shield-halved text-cyber-green text-xl"></i>
+            </div>
+            <div class="text-3xl font-poppins font-extrabold text-white mb-1">1.8M+</div>
+            <div class="text-sm font-bold text-gray-400">Total Attacks Defended</div>
+            <p class="text-xs text-gray-500 mt-2">Deflected in real-time threat ranges built for active learning.</p>
+          </div>
+        </div>
+
+        <!-- Academic Offerings Grid -->
+        <div class="space-y-6">
+          <h3 class="text-xl font-poppins font-extrabold text-white">Admissions & Curriculums</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="glass-card rounded-2xl p-6 flex gap-4">
+              <div class="w-10 h-10 rounded-lg bg-cyber-blue/15 border border-cyber-blue/30 flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-book text-cyber-blue"></i>
+              </div>
+              <div>
+                <h4 class="text-base font-bold text-white mb-1">Undergraduate Degree Programs</h4>
+                <p class="text-xs text-gray-400 leading-relaxed">BS in Network Defenses, Forensic Auditing, and Hardware Reverse-Engineering. Integrated with local industry certifications.</p>
+              </div>
+            </div>
+            <div class="glass-card rounded-2xl p-6 flex gap-4">
+              <div class="w-10 h-10 rounded-lg bg-cyber-cyan/15 border border-cyber-cyan/30 flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-brain text-cyber-cyan"></i>
+              </div>
+              <div>
+                <h4 class="text-base font-bold text-white mb-1">Postgraduate Research Tracks</h4>
+                <p class="text-xs text-gray-400 leading-relaxed">MS and PhD programs investigating post-quantum security structures, ML threat analytics, and system verification.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admissions Inquiry Form -->
+        <div id="inquire-form" class="glass-card rounded-2xl p-8 max-w-2xl mx-auto space-y-6">
+          <h3 class="text-xl font-poppins font-extrabold text-white text-center">Admissions Admissions Desk</h3>
+          <p class="text-xs text-gray-400 text-center">Fill out the inquiry request to schedule a private counselor interview and campus tour.</p>
+          <form onsubmit="event.preventDefault(); showAlert('Inquiry has been successfully submitted! An Admissions counselor will contact you.');" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[10px] font-bold text-gray-400 mb-1.5 uppercase tracking-wide font-poppins">First Name</label>
+                <input type="text" required class="glass-input w-full px-4 py-2.5 rounded-xl text-sm" placeholder="Alice">
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-gray-400 mb-1.5 uppercase tracking-wide font-poppins">Last Name</label>
+                <input type="text" required class="glass-input w-full px-4 py-2.5 rounded-xl text-sm" placeholder="Smith">
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-gray-400 mb-1.5 uppercase tracking-wide font-poppins">Email Address</label>
+              <input type="email" required class="glass-input w-full px-4 py-2.5 rounded-xl text-sm" placeholder="alice@example.com">
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-gray-400 mb-1.5 uppercase tracking-wide font-poppins">Academic Program</label>
+              <select class="glass-input w-full px-4 py-2.5 rounded-xl text-sm">
+                <option value="BS" class="bg-navy-light text-white">B.S. in Cybersecurity Operations</option>
+                <option value="MS" class="bg-navy-light text-white">M.S. in Cryptography & AI Safety</option>
+                <option value="PHD" class="bg-navy-light text-white">Ph.D. in Cyber Defense Architectures</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-cyan w-full py-3 rounded-xl font-bold uppercase tracking-wider text-sm">Submit Admissions Inquiry</button>
+          </form>
+        </div>
+
+        <!-- University Footer -->
+        <footer class="border-t border-navy-border/60 pt-8 text-center text-xs text-gray-500 space-y-2">
+          <p class="font-bold">CyberShield University Center for Academic Excellence</p>
+          <p>88 Defense Pkwy, Arlington, VA | Phone: +1 (800) CSU-CYBER | admissions@cybershield.edu</p>
+          <p class="text-[10px] text-gray-600">© 2026 CyberShield University. NSA and DHS Joint Center Registry CAE-029471.</p>
+        </footer>
+      </section>
+
+      <!-- ================= SECTION 2: ADMIN DASHBOARD ================= -->
+      <section id="section-dashboard" class="space-y-8">
+        
+        <!-- Live Stat Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="glass-card rounded-2xl p-6 flex items-center justify-between border-l-4 border-l-cyber-red">
+            <div>
+              <div class="text-[11px] font-bold text-gray-400 uppercase tracking-wider font-poppins mb-1">Active Threats</div>
+              <div class="text-3xl font-poppins font-extrabold text-white leading-none">18</div>
+              <span class="text-[10px] font-bold text-cyber-red">Action required</span>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-cyber-red/10 flex items-center justify-center">
+              <i class="fa-solid fa-triangle-exclamation text-cyber-red text-xl"></i>
+            </div>
+          </div>
+          <div class="glass-card rounded-2xl p-6 flex items-center justify-between border-l-4 border-l-cyber-green">
+            <div>
+              <div class="text-[11px] font-bold text-gray-400 uppercase tracking-wider font-poppins mb-1">Server Cluster</div>
+              <div class="text-3xl font-poppins font-extrabold text-white leading-none">12 <span class="text-xs text-gray-500">Online</span></div>
+              <span class="text-[10px] font-bold text-cyber-green">100% capacity</span>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-cyber-green/10 flex items-center justify-center">
+              <i class="fa-solid fa-circle-check text-cyber-green text-xl"></i>
+            </div>
+          </div>
+          <div class="glass-card rounded-2xl p-6 flex items-center justify-between border-l-4 border-l-cyber-cyan">
+            <div>
+              <div class="text-[11px] font-bold text-gray-400 uppercase tracking-wider font-poppins mb-1">Blocked Attacks (24h)</div>
+              <div class="text-3xl font-poppins font-extrabold text-white leading-none">12,847</div>
+              <span class="text-[10px] font-bold text-cyber-cyan">+8.2% vs yesterday</span>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-cyber-cyan/10 flex items-center justify-center">
+              <i class="fa-solid fa-user-shield text-cyber-cyan text-xl"></i>
+            </div>
+          </div>
+          <div class="glass-card rounded-2xl p-6 flex items-center justify-between border-l-4 border-l-cyber-gold">
+            <div>
+              <div class="text-[11px] font-bold text-gray-400 uppercase tracking-wider font-poppins mb-1">Security Score</div>
+              <div class="text-3xl font-poppins font-extrabold text-white leading-none">94/100</div>
+              <span class="text-[10px] font-bold text-cyber-gold">Rank: Excellent</span>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-cyber-gold/10 flex items-center justify-center">
+              <i class="fa-solid fa-gauge text-cyber-gold text-xl"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Threat Levels Breakdown Card -->
+          <div class="glass-card rounded-2xl p-6 space-y-6">
+            <h3 class="text-base font-poppins font-extrabold text-white flex items-center gap-2">
+              <i class="fa-solid fa-shield-virus text-cyber-cyan"></i> Threat Severity Metrics
+            </h3>
+            
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1.5">
+                  <span class="text-cyber-red">Critical Threats</span>
+                  <span class="text-white">4 / 18</span>
+                </div>
+                <div class="h-2 rounded-full bg-navy/80 overflow-hidden">
+                  <div class="h-full bg-cyber-red rounded-full" style="width: 22%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1.5">
+                  <span class="text-cyber-gold">High Severity</span>
+                  <span class="text-white">7 / 18</span>
+                </div>
+                <div class="h-2 rounded-full bg-navy/80 overflow-hidden">
+                  <div class="h-full bg-cyber-gold rounded-full" style="width: 39%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1.5">
+                  <span class="text-cyber-blue">Medium Severity</span>
+                  <span class="text-white">7 / 18</span>
+                </div>
+                <div class="h-2 rounded-full bg-navy/80 overflow-hidden">
+                  <div class="h-full bg-cyber-blue rounded-full" style="width: 39%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Threat mitigation quick triggers -->
+            <div class="pt-4 border-t border-navy-border/50 flex flex-col gap-2">
+              <button onclick="showAlert('Initiating system-wide integrity scan... All servers online.')" class="w-full py-2.5 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-xs font-bold text-white transition-all uppercase tracking-wide">
+                Run Systems Audit
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Network Incident Feed -->
+          <div class="lg:col-span-2 glass-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="text-base font-poppins font-extrabold text-white flex items-center justify-between">
+                <span class="flex items-center gap-2"><i class="fa-solid fa-terminal text-cyber-cyan"></i> Real-time Incident Logs</span>
+                <span class="text-[10px] font-mono bg-cyber-green/10 text-cyber-green border border-cyber-green/20 px-2 py-0.5 rounded">Live Stream</span>
+              </h3>
+            </div>
+            
+            <div class="bg-navy/90 border border-navy-border/80 rounded-xl p-4 font-mono text-xs text-cyber-cyan h-48 overflow-y-auto space-y-2 select-all leading-relaxed" id="live-incident-logs">
+              <div>[15:54:12] [INFO] Firewall dynamic rule sync initialized.</div>
+              <div>[15:54:23] [ALERT] SQL Injection signature detected on Server-02 (Database Module) - IP blocked.</div>
+              <div>[15:54:35] [WARNING] Degraded CPU status on Server-03 (Authentication Node). CPU at 94.2%.</div>
+              <div>[15:54:50] [INFO] AI Threat Analyzer scan verified: 0 active root rootkit isolates.</div>
+              <div>[15:55:01] [INFO] Geo-Intelligence database sync complete (5,948 block rules active).</div>
+              <div>[15:55:12] [ALERT] DDoS request volume peaks at 15.2K req/sec. Automated load balance active.</div>
+            </div>
+            
+            <div class="flex items-center justify-between text-[11px] text-gray-500 pt-2 border-t border-navy-border/50">
+              <span>Logging session active: 18 threat nodes catalogued</span>
+              <button onclick="clearLogs()" class="hover:text-white transition-colors"><i class="fa-solid fa-trash-can"></i> Clear Terminal</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 3: ANALYTICS & MONITORING ================= -->
+      <section id="section-analytics" class="hidden space-y-8">
+        
+        <!-- Graph Cards Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 glass-card rounded-2xl p-6 space-y-4">
+            <h3 class="text-base font-poppins font-extrabold text-white">7-Day Threat Activity Logs</h3>
+            <div class="h-64 relative">
+              <canvas id="threatLineChart"></canvas>
+            </div>
+          </div>
+          <div class="glass-card rounded-2xl p-6 space-y-4">
+            <h3 class="text-base font-poppins font-extrabold text-white">Threat Type Distribution</h3>
+            <div class="h-64 relative flex items-center justify-center">
+              <canvas id="threatDoughnutChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 glass-card rounded-2xl p-6 space-y-4">
+            <h3 class="text-base font-poppins font-extrabold text-white">Network Traffic & Attack Ingestion (Gbps)</h3>
+            <div class="h-64 relative">
+              <canvas id="trafficBarChart"></canvas>
+            </div>
+          </div>
+
+          <!-- AI Security Recommendations Panel -->
+          <div class="glass-card rounded-2xl p-6 space-y-5 flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-poppins font-extrabold text-white flex items-center gap-2 mb-1">
+                <i class="fa-solid fa-microchip text-cyber-cyan"></i> AI Security Insights
+              </h3>
+              <p class="text-[10px] text-gray-400">Automated machine learning risk assessments</p>
+            </div>
+
+            <div class="space-y-3 flex-1 overflow-y-auto">
+              <div class="p-3.5 rounded-xl bg-cyber-red/10 border border-cyber-red/20 text-xs flex gap-3">
+                <i class="fa-solid fa-triangle-exclamation text-cyber-red mt-0.5 text-base"></i>
+                <div>
+                  <h4 class="font-bold text-white mb-0.5">Degraded Node Risk</h4>
+                  <p class="text-gray-400">Server-03 is CPU-overloaded (94%). Failover node is recommended to avert latency breaches.</p>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-cyber-gold/10 border border-cyber-gold/20 text-xs flex gap-3">
+                <i class="fa-solid fa-bolt text-cyber-gold mt-0.5 text-base"></i>
+                <div>
+                  <h4 class="font-bold text-white mb-0.5">Firewall Update Flag</h4>
+                  <p class="text-gray-400">Port 445 (SMB) block is active but logged 42 requests in 1 hour. Verify client configs.</p>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="showAlert('Running real-time vulnerability scanner... All clusters healthy.')" class="btn-cyan w-full py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider">
+              Verify Vulnerabilities
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 4: FIREWALL POLICIES ================= -->
+      <section id="section-firewall" class="hidden space-y-8">
+        
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-poppins font-extrabold text-white leading-none mb-1">Active Firewall Configurations</h2>
+            <p class="text-xs text-gray-400">Manage ports, block lists, protocols, and country restrictions</p>
+          </div>
+          <button onclick="openRuleModal()" class="btn-cyan px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+            <i class="fa-solid fa-plus"></i> Add New Rule
+          </button>
+        </div>
+
+        <!-- Firewall Rules Table -->
+        <div class="glass-card rounded-2xl overflow-hidden border border-navy-border">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm" id="firewall-table">
+              <thead class="bg-navy-light text-[10px] font-bold uppercase tracking-wider text-gray-400 font-poppins">
+                <tr>
+                  <th class="px-6 py-4">Rule Name</th>
+                  <th class="px-6 py-4">Protocol</th>
+                  <th class="px-6 py-4">Port / Range</th>
+                  <th class="px-6 py-4">Source IP Range</th>
+                  <th class="px-6 py-4">Country Block</th>
+                  <th class="px-6 py-4">Action</th>
+                  <th class="px-6 py-4">Status</th>
+                  <th class="px-6 py-4 text-right">Delete</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-navy-border/50 text-xs font-normal" id="rules-tbody">
+                <!-- Static Rules Pre-populated -->
+                <tr class="hover:bg-white/5 transition-colors">
+                  <td class="px-6 py-4 font-bold text-white">Block SMB Transport</td>
+                  <td class="px-6 py-4"><span class="bg-cyber-cyan/10 text-cyber-cyan border border-cyber-cyan/30 px-2.5 py-0.5 rounded font-mono font-bold text-[10px]">TCP/UDP</span></td>
+                  <td class="px-6 py-4 font-mono text-gray-300">445</td>
+                  <td class="px-6 py-4 font-mono">0.0.0.0/0 (All)</td>
+                  <td class="px-6 py-4 text-gray-500">None</td>
+                  <td class="px-6 py-4"><span class="bg-cyber-red/10 text-cyber-red border border-cyber-red/20 px-2 py-0.5 rounded text-[10px] font-bold">BLOCK</span></td>
+                  <td class="px-6 py-4"><input type="checkbox" checked class="w-4 h-4 accent-cyber-cyan bg-navy border-white/20"></td>
+                  <td class="px-6 py-4 text-right"><button onclick="deleteRow(this)" class="text-gray-500 hover:text-cyber-red transition-colors"><i class="fa-solid fa-trash-can"></i></button></td>
+                </tr>
+                <tr class="hover:bg-white/5 transition-colors">
+                  <td class="px-6 py-4 font-bold text-white">Restrict SSH Admin</td>
+                  <td class="px-6 py-4"><span class="bg-cyber-cyan/10 text-cyber-cyan border border-cyber-cyan/30 px-2.5 py-0.5 rounded font-mono font-bold text-[10px]">TCP</span></td>
+                  <td class="px-6 py-4 font-mono text-gray-300">22</td>
+                  <td class="px-6 py-4 font-mono">10.0.0.0/8</td>
+                  <td class="px-6 py-4 text-gray-500">None</td>
+                  <td class="px-6 py-4"><span class="bg-cyber-green/10 text-cyber-green border border-cyber-green/20 px-2 py-0.5 rounded text-[10px] font-bold">ALLOW</span></td>
+                  <td class="px-6 py-4"><input type="checkbox" checked class="w-4 h-4 accent-cyber-cyan bg-navy border-white/20"></td>
+                  <td class="px-6 py-4 text-right"><button onclick="deleteRow(this)" class="text-gray-500 hover:text-cyber-red transition-colors"><i class="fa-solid fa-trash-can"></i></button></td>
+                </tr>
+                <tr class="hover:bg-white/5 transition-colors">
+                  <td class="px-6 py-4 font-bold text-white">Block China Scope</td>
+                  <td class="px-6 py-4"><span class="bg-cyber-cyan/10 text-cyber-cyan border border-cyber-cyan/30 px-2.5 py-0.5 rounded font-mono font-bold text-[10px]">ALL</span></td>
+                  <td class="px-6 py-4 font-mono text-gray-300">Any</td>
+                  <td class="px-6 py-4 font-mono">Various (Ranges)</td>
+                  <td class="px-6 py-4 text-white font-semibold">China (CN)</td>
+                  <td class="px-6 py-4"><span class="bg-cyber-red/10 text-cyber-red border border-cyber-red/20 px-2 py-0.5 rounded text-[10px] font-bold">BLOCK</span></td>
+                  <td class="px-6 py-4"><input type="checkbox" checked class="w-4 h-4 accent-cyber-cyan bg-navy border-white/20"></td>
+                  <td class="px-6 py-4 text-right"><button onclick="deleteRow(this)" class="text-gray-500 hover:text-cyber-red transition-colors"><i class="fa-solid fa-trash-can"></i></button></td>
+                </tr>
+                <tr class="hover:bg-white/5 transition-colors">
+                  <td class="px-6 py-4 font-bold text-white">Block North Korea Scope</td>
+                  <td class="px-6 py-4"><span class="bg-cyber-cyan/10 text-cyber-cyan border border-cyber-cyan/30 px-2.5 py-0.5 rounded font-mono font-bold text-[10px]">ALL</span></td>
+                  <td class="px-6 py-4 font-mono text-gray-300">Any</td>
+                  <td class="px-6 py-4 font-mono">Various (Ranges)</td>
+                  <td class="px-6 py-4 text-white font-semibold">North Korea (KP)</td>
+                  <td class="px-6 py-4"><span class="bg-cyber-red/10 text-cyber-red border border-cyber-red/20 px-2 py-0.5 rounded text-[10px] font-bold">BLOCK</span></td>
+                  <td class="px-6 py-4"><input type="checkbox" checked class="w-4 h-4 accent-cyber-cyan bg-navy border-white/20"></td>
+                  <td class="px-6 py-4 text-right"><button onclick="deleteRow(this)" class="text-gray-500 hover:text-cyber-red transition-colors"><i class="fa-solid fa-trash-can"></i></button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Add Rule Slide-down Modal Form -->
+        <div id="add-rule-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-6">
+          <div class="glass-card w-full max-w-lg rounded-3xl p-8 space-y-6">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-poppins font-extrabold text-white">Create New Firewall Policy</h3>
+              <button onclick="closeRuleModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            
+            <form onsubmit="submitNewRule(event)" class="space-y-4">
+              <div>
+                <label class="block text-[10px] font-bold text-gray-400 mb-1.5 uppercase tracking-wide font-poppins">Rule Description</label>
+                <input type="text" id="form-rule-name" required class="glass-input w-full px-4 py-2.5 rounded-xl text-sm" placeholder="e.g. Block SQL Access">
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-[10px] font-bold text-gray-400 mb-1.5 uppercase tracking-wide font-poppins">Protocol</label>
+                  <select id="form-protocol" class="glass-input w-full px-4 py-2.5 rounded-xl text-sm">
+                    <option value="TCP" class="bg-navy-light text-white">TCP</option>
+                    <option value="UDP" class="bg-navy-light text-white">UDP</option>
+                    <option value="HTTP" class="bg-navy-light text-white">HTTP</option>
+                    <option value="HTTPS" class="bg-navy-light text-white">HTTPS</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-gray-400 mb-1.5 uppercase tracking-wide font-poppins">Port Range</label>
+                  <input type="text" id="form-port" required class="glass-input w-full px-4 py-2.5 rounded-xl text-sm" placeholder="e.g. 1433">
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-[10px] font-bold text-gray-400 mb-1.5 uppercase tracking-wide font-poppins">Source IP Filter</label>
+                  <input type="text" id="form-ip" required class="glass-input w-full px-4 py-2.5 rounded-xl text-sm" placeholder="e.g. 192.168.1.0/24">
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-gray-400 mb-1.5 uppercase tracking-wide font-poppins">Action</label>
+                  <select id="form-action" class="glass-input w-full px-4 py-2.5 rounded-xl text-sm">
+                    <option value="BLOCK" class="bg-navy-light text-white">BLOCK</option>
+                    <option value="ALLOW" class="bg-navy-light text-white">ALLOW</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn-cyan w-full py-3 rounded-xl font-bold uppercase tracking-wider text-sm">Save Firewall Rule</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 5: SERVER CLUSTERS ================= -->
+      <section id="section-servers" class="hidden space-y-8">
+        <div>
+          <h2 class="text-2xl font-poppins font-extrabold text-white leading-none mb-1">Server Cluster Directory</h2>
+          <p class="text-xs text-gray-400">View real-time hardware status metrics, memory loads, and active warnings</p>
+        </div>
+
+        <!-- Degraded Server Warning banner -->
+        <div class="p-4 rounded-2xl bg-cyber-red/10 border border-cyber-red/20 text-sm flex items-center justify-between text-white">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-triangle-exclamation text-cyber-red text-xl animate-pulse"></i>
+            <div>
+              <span class="font-bold">System Warning:</span> Node <span class="font-mono text-cyber-red font-bold">Server-03</span> (Authentication Gateway) is running degraded at <span class="font-mono font-bold">94% CPU load</span>.
+            </div>
+          </div>
+          <button onclick="restartServer('Server-03')" class="px-4 py-1.5 rounded-lg bg-cyber-red/20 hover:bg-cyber-red/35 border border-cyber-red/30 transition-all font-bold text-xs">
+            Restart Server
+          </button>
+        </div>
+
+        <!-- Grid of Servers -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="server-grid-container">
+          <!-- Server 1 -->
+          <div class="glass-card rounded-2xl p-6 space-y-5">
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2 font-bold text-white"><i class="fa-solid fa-server text-cyber-cyan"></i> Server-01</span>
+              <span class="bg-cyber-green/10 text-cyber-green border border-cyber-green/20 px-2.5 py-0.5 rounded text-[10px] font-bold">ONLINE</span>
+            </div>
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span>CPU Usage</span>
+                  <span class="font-mono">34%</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-navy/80 overflow-hidden">
+                  <div class="h-full bg-cyber-green" style="width: 34%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span>Memory load</span>
+                  <span class="font-mono">4.2GB / 16GB</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-navy/80 overflow-hidden">
+                  <div class="h-full bg-cyber-cyan" style="width: 26%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-navy-border/50 flex justify-between text-xs text-gray-500">
+              <span>Security audit: Normal</span>
+              <button onclick="restartServer('Server-01')" class="hover:text-white transition-colors"><i class="fa-solid fa-arrows-rotate"></i> Reboot</button>
+            </div>
+          </div>
+
+          <!-- Server 2 -->
+          <div class="glass-card rounded-2xl p-6 space-y-5">
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2 font-bold text-white"><i class="fa-solid fa-server text-cyber-cyan"></i> Server-02</span>
+              <span class="bg-cyber-green/10 text-cyber-green border border-cyber-green/20 px-2.5 py-0.5 rounded text-[10px] font-bold">ONLINE</span>
+            </div>
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span>CPU Usage</span>
+                  <span class="font-mono">48%</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-navy/80 overflow-hidden">
+                  <div class="h-full bg-cyber-green" style="width: 48%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span>Memory load</span>
+                  <span class="font-mono">12.1GB / 16GB</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-navy/80 overflow-hidden">
+                  <div class="h-full bg-cyber-gold" style="width: 75%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-navy-border/50 flex justify-between text-xs text-gray-500">
+              <span>Security audit: Normal</span>
+              <button onclick="restartServer('Server-02')" class="hover:text-white transition-colors"><i class="fa-solid fa-arrows-rotate"></i> Reboot</button>
+            </div>
+          </div>
+
+          <!-- Server 3 (Degraded) -->
+          <div class="glass-card rounded-2xl p-6 space-y-5 border-2 border-cyber-red/35">
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2 font-bold text-white"><i class="fa-solid fa-server text-cyber-red animate-pulse"></i> Server-03</span>
+              <span class="bg-cyber-red/15 text-cyber-red border border-cyber-red/25 px-2.5 py-0.5 rounded text-[10px] font-bold">DEGRADED</span>
+            </div>
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span>CPU Usage</span>
+                  <span class="font-mono text-cyber-red font-bold">94%</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-navy/80 overflow-hidden">
+                  <div class="h-full bg-cyber-red" style="width: 94%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span>Memory load</span>
+                  <span class="font-mono">14.8GB / 16GB</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-navy/80 overflow-hidden">
+                  <div class="h-full bg-cyber-red" style="width: 92%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-navy-border/50 flex justify-between text-xs text-gray-500">
+              <span>Security audit: High Risk</span>
+              <button onclick="restartServer('Server-03')" class="text-cyber-red hover:text-white transition-colors"><i class="fa-solid fa-arrows-rotate animate-spin"></i> Reboot</button>
+            </div>
+          </div>
+
+          <!-- Server 4 -->
+          <div class="glass-card rounded-2xl p-6 space-y-5">
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2 font-bold text-white"><i class="fa-solid fa-server text-cyber-cyan"></i> Server-04</span>
+              <span class="bg-cyber-green/10 text-cyber-green border border-cyber-green/20 px-2.5 py-0.5 rounded text-[10px] font-bold">ONLINE</span>
+            </div>
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span>CPU Usage</span>
+                  <span class="font-mono">15%</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-navy/80 overflow-hidden">
+                  <div class="h-full bg-cyber-green" style="width: 15%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span>Memory load</span>
+                  <span class="font-mono">2.1GB / 16GB</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-navy/80 overflow-hidden">
+                  <div class="h-full bg-cyber-cyan" style="width: 13%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-navy-border/50 flex justify-between text-xs text-gray-500">
+              <span>Security audit: Normal</span>
+              <button onclick="restartServer('Server-04')" class="hover:text-white transition-colors"><i class="fa-solid fa-arrows-rotate"></i> Reboot</button>
+            </div>
+          </div>
+
+          <!-- Server 5 -->
+          <div class="glass-card rounded-2xl p-6 space-y-5">
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2 font-bold text-white"><i class="fa-solid fa-server text-cyber-cyan"></i> Server-05</span>
+              <span class="bg-cyber-green/10 text-cyber-green border border-cyber-green/20 px-2.5 py-0.5 rounded text-[10px] font-bold">ONLINE</span>
+            </div>
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span>CPU Usage</span>
+                  <span class="font-mono">29%</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-navy/80 overflow-hidden">
+                  <div class="h-full bg-cyber-green" style="width: 29%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span>Memory load</span>
+                  <span class="font-mono">5.0GB / 16GB</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-navy/80 overflow-hidden">
+                  <div class="h-full bg-cyber-cyan" style="width: 31%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-navy-border/50 flex justify-between text-xs text-gray-500">
+              <span>Security audit: Normal</span>
+              <button onclick="restartServer('Server-05')" class="hover:text-white transition-colors"><i class="fa-solid fa-arrows-rotate"></i> Reboot</button>
+            </div>
+          </div>
+
+          <!-- Server 6 -->
+          <div class="glass-card rounded-2xl p-6 space-y-5">
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2 font-bold text-white"><i class="fa-solid fa-server text-cyber-cyan"></i> Server-06</span>
+              <span class="bg-cyber-green/10 text-cyber-green border border-cyber-green/20 px-2.5 py-0.5 rounded text-[10px] font-bold">ONLINE</span>
+            </div>
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span>CPU Usage</span>
+                  <span class="font-mono">10%</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-navy/80 overflow-hidden">
+                  <div class="h-full bg-cyber-green" style="width: 10%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span>Memory load</span>
+                  <span class="font-mono">1.9GB / 16GB</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-navy/80 overflow-hidden">
+                  <div class="h-full bg-cyber-cyan" style="width: 11%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-navy-border/50 flex justify-between text-xs text-gray-500">
+              <span>Security audit: Normal</span>
+              <button onclick="restartServer('Server-06')" class="hover:text-white transition-colors"><i class="fa-solid fa-arrows-rotate"></i> Reboot</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 6: CYBERSHIELD AI ================= -->
+      <section id="section-assistant" class="hidden space-y-8">
+        <div>
+          <h2 class="text-2xl font-poppins font-extrabold text-white leading-none mb-1">CyberShield AI Security Command</h2>
+          <p class="text-xs text-gray-400">Interact with our autonomous machine-learning security analyzer console</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Chatbot log workspace -->
+          <div class="lg:col-span-2 glass-card rounded-2xl p-6 flex flex-col h-[500px] justify-between relative overflow-hidden">
+            <!-- Background mesh -->
+            <div class="absolute inset-0 opacity-[0.02] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-cyber-cyan via-navy to-navy pointer-events-none"></div>
+
+            <div class="flex items-center gap-3 border-b border-navy-border/60 pb-4 mb-4 relative z-10">
+              <div class="w-9 h-9 rounded-lg bg-cyber-cyan/15 flex items-center justify-center border border-cyber-cyan/20">
+                <i class="fa-solid fa-robot text-cyber-cyan text-lg"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-white font-poppins">CyberShield AI Virtual Assistant</h3>
+                <p class="text-[9px] uppercase tracking-wider text-cyber-green font-semibold">Security Agent Online</p>
+              </div>
+            </div>
+
+            <!-- Scrollable Chat window -->
+            <div class="flex-1 overflow-y-auto space-y-4 pr-2 font-normal text-sm" id="chat-messages-container">
+              
+              <!-- System initial alert -->
+              <div class="flex gap-3 items-start max-w-lg">
+                <div class="w-8 h-8 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/20 flex items-center justify-center flex-shrink-0 text-cyber-cyan">
+                  <i class="fa-solid fa-robot"></i>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-navy-light/75 border border-navy-border/80 text-xs space-y-2 text-gray-300">
+                  <p class="font-bold text-white flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 bg-cyber-cyan rounded-full animate-ping"></span> Live Threat Intelligence Feed
+                  </p>
+                  <p>CyberShield AI models are analyzing server clusters. The following alerts require attention:</p>
+                  <ul class="list-disc pl-4 space-y-1.5 font-mono text-[10px] text-cyber-cyan">
+                    <li><span class="text-cyber-red font-bold">[CRITICAL]</span> SQL Injection attack blocked on database node.</li>
+                    <li><span class="text-cyber-gold font-bold">[HIGH]</span> DDoS volume peaks at 15.2K req/sec.</li>
+                    <li><span class="text-cyber-gold font-bold">[HIGH]</span> SSH brute force password logins blocked from 198.51.100.4.</li>
+                  </ul>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Input area and action buttons -->
+            <div class="pt-4 border-t border-navy-border/60 mt-4 space-y-3 relative z-10">
+              <div class="flex flex-wrap gap-2">
+                <button onclick="aiAction('analyze')" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all text-xs font-bold text-white uppercase tracking-wide">
+                  Analyze Threats
+                </button>
+                <button onclick="aiAction('firewall')" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all text-xs font-bold text-white uppercase tracking-wide">
+                  Firewall Status
+                </button>
+                <button onclick="aiAction('vulnerability')" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all text-xs font-bold text-white uppercase tracking-wide">
+                  Vulnerability Scan
+                </button>
+                <button onclick="aiAction('report')" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all text-xs font-bold text-white uppercase tracking-wide">
+                  Generate Report
+                </button>
+              </div>
+
+              <div class="flex gap-2">
+                <input type="text" id="chat-input" class="glass-input flex-1 px-4 py-3 rounded-xl text-sm" placeholder="Ask AI assistant a security directive...">
+                <button onclick="submitChat()" class="btn-cyan w-12 h-12 rounded-xl flex items-center justify-center">
+                  <i class="fa-solid fa-paper-plane text-navy"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Incidents & AI suggestions panel -->
+          <div class="glass-card rounded-2xl p-6 space-y-5 flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-poppins font-extrabold text-white mb-2">Automated Incident Decisions</h3>
+              <p class="text-xs text-gray-400">Actions recommended by machine learning response logic</p>
+            </div>
+
+            <div class="space-y-4 flex-1 my-4 overflow-y-auto">
+              <div class="p-4 rounded-xl bg-navy/90 border border-navy-border/50 space-y-3">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-bold text-white">Rule Change Suggested</span>
+                  <span class="text-cyber-red font-mono text-[10px]">Pending</span>
+                </div>
+                <p class="text-xs text-gray-400">Suggesting a persistent firewall rule to isolate IP block 198.51.100.0/24 permanently.</p>
+                <button onclick="applyIsolate()" class="w-full py-2 bg-cyber-red/25 hover:bg-cyber-red/40 border border-cyber-red/40 rounded-lg text-[10px] font-bold text-white tracking-wider uppercase transition-all">
+                  Approve Isolation Block
+                </button>
+              </div>
+              <div class="p-4 rounded-xl bg-navy/90 border border-navy-border/50 space-y-3">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-bold text-white">Dynamic Load Balance</span>
+                  <span class="text-cyber-green font-mono text-[10px]">Executed</span>
+                </div>
+                <p class="text-xs text-gray-400">Load balancer has rerouted traffic on Node-03 to Node-01 to handle spike.</p>
+              </div>
+            </div>
+
+            <div class="text-[10px] text-gray-500 border-t border-navy-border/50 pt-3 text-center">
+              Response engine status: Optimal
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 7: SECURITY REPORTS ================= -->
+      <section id="section-reports" class="hidden space-y-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-poppins font-extrabold text-white leading-none mb-1">Incident Report Management</h2>
+            <p class="text-xs text-gray-400">Download system logs, threat summaries, and analytics logs</p>
+          </div>
+          <button onclick="downloadCSVReport()" class="btn-cyan px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+            <i class="fa-solid fa-download"></i> Download Audit Report (.CSV)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="glass-card rounded-2xl p-6 space-y-4 hover:-translate-y-1 transition-transform">
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2 font-bold text-white"><i class="fa-solid fa-file-invoice-dollar text-cyber-cyan"></i> Threat Summaries</span>
+              <span class="text-[10px] font-bold text-cyber-cyan uppercase">Weekly</span>
+            </div>
+            <p class="text-xs text-gray-400">Contains aggregated data from all block rules, geographical targets, and server integrity parameters.</p>
+            <div class="flex justify-between items-center text-xs">
+              <span class="text-gray-500">File size: 1.2 MB</span>
+              <button onclick="showAlert('Generating Threat Summary PDF... Check download folder.')" class="text-cyber-cyan hover:underline font-bold">Generate PDF</button>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 space-y-4 hover:-translate-y-1 transition-transform">
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2 font-bold text-white"><i class="fa-solid fa-shield-virus text-cyber-gold"></i> Attack Logs</span>
+              <span class="text-[10px] font-bold text-cyber-gold uppercase font-poppins">Monthly</span>
+            </div>
+            <p class="text-xs text-gray-400">Detailed traces of SQL Injection, brute-force password entry, and DDoS anomalies compiled from active logs.</p>
+            <div class="flex justify-between items-center text-xs">
+              <span class="text-gray-500">File size: 14.8 MB</span>
+              <button onclick="showAlert('Generating Attack Logs Archive... check logs directory.')" class="text-cyber-gold hover:underline font-bold">Download Log Zip</button>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 space-y-4 hover:-translate-y-1 transition-transform">
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2 font-bold text-white"><i class="fa-solid fa-folder-open text-cyber-green"></i> Incident Reports</span>
+              <span class="text-[10px] font-bold text-cyber-green uppercase">Real-Time</span>
+            </div>
+            <p class="text-xs text-gray-400">Summaries compiled post incident isolation, showing root cause and mitigation workflows.</p>
+            <div class="flex justify-between items-center text-xs">
+              <span class="text-gray-500">File size: 2.1 MB</span>
+              <button onclick="showAlert('Triggering Incident Report Compile...')" class="text-cyber-green hover:underline font-bold">Generate Doc</button>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 space-y-4 hover:-translate-y-1 transition-transform">
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2 font-bold text-white"><i class="fa-solid fa-wave-square text-cyber-blue"></i> Analytics Graphs Data</span>
+              <span class="text-[10px] font-bold text-cyber-blue uppercase">Quarterly</span>
+            </div>
+            <p class="text-xs text-gray-400">High-resolution raw data metrics and traffic volume histories used for third-party compliance reviews.</p>
+            <div class="flex justify-between items-center text-xs">
+              <span class="text-gray-500">File size: 84.1 MB</span>
+              <button onclick="showAlert('Requesting raw metrics logs...')" class="text-cyber-blue hover:underline font-bold font-semibold">Request Raw Data</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 8: USER DIRECTORY ================= -->
+      <section id="section-users" class="hidden space-y-8">
+        <div>
+          <h2 class="text-2xl font-poppins font-extrabold text-white leading-none mb-1">User Directory & Permissions</h2>
+          <p class="text-xs text-gray-400">Manage administrator directories, access permissions, and student roles</p>
+        </div>
+
+        <div class="glass-card rounded-2xl overflow-hidden border border-navy-border">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-navy-light text-[10px] font-bold uppercase tracking-wider text-gray-400 font-poppins">
+                <tr>
+                  <th class="px-6 py-4">User Details</th>
+                  <th class="px-6 py-4">Role</th>
+                  <th class="px-6 py-4">Permission tier</th>
+                  <th class="px-6 py-4">Activity status</th>
+                  <th class="px-6 py-4 text-right">Access control</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-navy-border/50 text-xs font-normal">
+                <tr class="hover:bg-white/5 transition-colors">
+                  <td class="px-6 py-4 flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-cyber-cyan/10 border border-cyber-cyan/30 flex items-center justify-center font-bold text-cyber-cyan font-poppins">
+                      JD
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-white">John Doe</h4>
+                      <p class="text-[10px] text-gray-500 font-mono">doe@cybershield.edu</p>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4"><span class="bg-cyber-cyan/10 text-cyber-cyan border border-cyber-cyan/30 px-2 py-0.5 rounded text-[10px] font-bold font-poppins">Admin</span></td>
+                  <td class="px-6 py-4 text-gray-300 font-semibold">Root Access (Tier-1)</td>
+                  <td class="px-6 py-4"><span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-cyber-green animate-pulse"></span> Active</span></td>
+                  <td class="px-6 py-4 text-right"><button onclick="showAlert('Access details loaded for John Doe')" class="text-cyber-cyan hover:underline font-bold">Edit Permissions</button></td>
+                </tr>
+                <tr class="hover:bg-white/5 transition-colors">
+                  <td class="px-6 py-4 flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-cyber-gold/10 border border-cyber-gold/30 flex items-center justify-center font-bold text-cyber-gold font-poppins">
+                      AS
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-white">Alice Smith</h4>
+                      <p class="text-[10px] text-gray-500 font-mono">smith@cybershield.edu</p>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4"><span class="bg-cyber-cyan/10 text-cyber-cyan border border-cyber-cyan/30 px-2 py-0.5 rounded text-[10px] font-bold font-poppins">Admin</span></td>
+                  <td class="px-6 py-4 text-gray-300 font-semibold">Audit & Monitor (Tier-2)</td>
+                  <td class="px-6 py-4"><span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-cyber-green animate-pulse"></span> Active</span></td>
+                  <td class="px-6 py-4 text-right"><button onclick="showAlert('Access details loaded for Alice Smith')" class="text-cyber-cyan hover:underline font-bold">Edit Permissions</button></td>
+                </tr>
+                <tr class="hover:bg-white/5 transition-colors">
+                  <td class="px-6 py-4 flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-cyber-blue/10 border border-cyber-blue/30 flex items-center justify-center font-bold text-cyber-blue font-poppins">
+                      EL
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-white">Eric Lee</h4>
+                      <p class="text-[10px] text-gray-500 font-mono">lee@cybershield.edu</p>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4"><span class="bg-white/5 text-gray-400 border border-white/10 px-2 py-0.5 rounded text-[10px] font-bold font-poppins font-semibold">Student</span></td>
+                  <td class="px-6 py-4 text-gray-500 font-semibold">Cyber Range Sandbox (Tier-3)</td>
+                  <td class="px-6 py-4"><span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-gray-600"></span> Offline</span></td>
+                  <td class="px-6 py-4 text-right"><button onclick="showAlert('Access details loaded for Eric Lee')" class="text-cyber-cyan hover:underline font-bold">Edit Permissions</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 9: SYSTEM SETTINGS ================= -->
+      <section id="section-settings" class="hidden space-y-8">
+        <div>
+          <h2 class="text-2xl font-poppins font-extrabold text-white leading-none mb-1">System Control Settings</h2>
+          <p class="text-xs text-gray-400">Manage security configurations, firewall status, and platform parameters</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Security Configurations Card -->
+          <div class="glass-card rounded-2xl p-6 space-y-6">
+            <h3 class="text-base font-poppins font-extrabold text-white flex items-center gap-2">
+              <i class="fa-solid fa-shield-halved text-cyber-cyan"></i> Security Configurations
+            </h3>
+            
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h4 class="text-sm font-bold text-white">AI Auto-Mitigation Engine</h4>
+                  <p class="text-[10px] text-gray-500 max-w-xs">Allow artificial intelligence models to update firewall rules automatically upon threat detection.</p>
+                </div>
+                <input type="checkbox" checked class="w-10 h-5 accent-cyber-cyan bg-navy border-white/20 cursor-pointer">
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <h4 class="text-sm font-bold text-white">Log Level Verbosity</h4>
+                  <p class="text-[10px] text-gray-500 max-w-xs">Audit all connection attempts including standard requests.</p>
+                </div>
+                <input type="checkbox" class="w-10 h-5 accent-cyber-cyan bg-navy border-white/20 cursor-pointer">
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <h4 class="text-sm font-bold text-white">Strict Port Filtering</h4>
+                  <p class="text-[10px] text-gray-500 max-w-xs">Isolate untrusted ports instantly if traffic volume exceeds threshold.</p>
+                </div>
+                <input type="checkbox" checked class="w-10 h-5 accent-cyber-cyan bg-navy border-white/20 cursor-pointer">
+              </div>
+            </div>
+            
+            <div class="pt-4 border-t border-navy-border/50">
+              <button onclick="showAlert('Configurations have been saved successfully.')" class="btn-cyan px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider">
+                Save System Preferences
+              </button>
+            </div>
+          </div>
+
+          <!-- Account Settings Card -->
+          <div class="glass-card rounded-2xl p-6 space-y-6">
+            <h3 class="text-base font-poppins font-extrabold text-white flex items-center gap-2">
+              <i class="fa-solid fa-user-gear text-cyber-gold"></i> Operator Account Settings
+            </h3>
+            
+            <form onsubmit="event.preventDefault(); showAlert('Account settings updated.');" class="space-y-4">
+              <div>
+                <label class="block text-[10px] font-bold text-gray-400 mb-1.5 uppercase tracking-wide font-poppins">Registered Email</label>
+                <input type="email" disabled class="glass-input w-full px-4 py-2.5 rounded-xl text-sm opacity-50 cursor-not-allowed" value="doe@cybershield.edu">
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-gray-400 mb-1.5 uppercase tracking-wide font-poppins">Operator Designation</label>
+                <input type="text" class="glass-input w-full px-4 py-2.5 rounded-xl text-sm" value="Security Response Lead">
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-gray-400 mb-1.5 uppercase tracking-wide font-poppins">API Key Tokens</label>
+                <div class="flex gap-2">
+                  <input type="password" disabled class="glass-input w-full px-4 py-2.5 rounded-xl text-sm opacity-50" value="••••••••••••••••••••••••">
+                  <button type="button" onclick="showAlert('API key has been copied to clipboard.')" class="px-4 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 text-xs font-bold text-white transition-all">Copy</button>
+                </div>
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-xs font-bold text-white transition-all uppercase tracking-wider">Update Profile details</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Javascript Logic for SPA Tab Switching and Interactivity -->
+  <script>
+    // Toggle mobile navigation sidebar drawer
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('sidebar-nav');
+      if (sidebar.classList.contains('-translate-x-full')) {
+        sidebar.classList.remove('-translate-x-full');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+      }
+    }
+
+    // Switch tabs on sidebar click
+    function switchTab(tabId) {
+      // Hide all tabs
+      const sections = ['landing', 'dashboard', 'analytics', 'firewall', 'servers', 'assistant', 'reports', 'users', 'settings'];
+      sections.forEach(sec => {
+        document.getElementById(`section-${sec}`).classList.add('hidden');
+        document.getElementById(`nav-${sec}`).classList.remove('nav-active');
+      });
+
+      // Show requested tab
+      document.getElementById(`section-${tabId}`).classList.remove('hidden');
+      document.getElementById(`nav-${tabId}`).classList.add('nav-active');
+
+      // Hide sidebar drawer on mobile after clicking
+      const sidebar = document.getElementById('sidebar-nav');
+      if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+        sidebar.classList.add('-translate-x-full');
+      }
+
+      // Re-render Chart structures to ensure sizing resolves properly upon active layouts
+      if (tabId === 'analytics') {
+        initCharts();
+      }
+    }
+
+    // Global Alert helper mimicking system notifications
+    function showAlert(msg) {
+      alert(msg);
+    }
+
+    // Clear incident logs terminal display
+    function clearLogs() {
+      document.getElementById('live-incident-logs').innerHTML = '<div>[INFO] Incident logger terminal cleared. Listening for alerts...</div>';
+    }
+
+    // Firewall management helpers: Delete Rule row from DOM
+    function deleteRow(btn) {
+      if(confirm("Confirm deletion of this firewall rule?")) {
+        const row = btn.parentNode.parentNode;
+        row.parentNode.removeChild(row);
+      }
+    }
+
+    // Firewall helper: Toggle input form visibility
+    function openRuleModal() {
+      document.getElementById('add-rule-modal').classList.remove('hidden');
+    }
+
+    function closeRuleModal() {
+      document.getElementById('add-rule-modal').classList.add('hidden');
+    }
+
+    // Add new firewall rule dynamically to DOM rules table
+    function submitNewRule(event) {
+      event.preventDefault();
+      
+      const name = document.getElementById('form-rule-name').value;
+      const protocol = document.getElementById('form-protocol').value;
+      const port = document.getElementById('form-port').value;
+      const ip = document.getElementById('form-ip').value;
+      const action = document.getElementById('form-action').value;
+      
+      const tbody = document.getElementById('rules-tbody');
+      const actionBadge = action === 'ALLOW' 
+        ? `<span class="bg-cyber-green/10 text-cyber-green border border-cyber-green/20 px-2 py-0.5 rounded text-[10px] font-bold">ALLOW</span>`
+        : `<span class="bg-cyber-red/10 text-cyber-red border border-cyber-red/20 px-2 py-0.5 rounded text-[10px] font-bold">BLOCK</span>`;
+      
+      const newTr = document.createElement('tr');
+      newTr.className = "hover:bg-white/5 transition-colors border-t border-navy-border/50";
+      newTr.innerHTML = `
+        <td class="px-6 py-4 font-bold text-white">${name}</td>
+        <td class="px-6 py-4"><span class="bg-cyber-cyan/10 text-cyber-cyan border border-cyber-cyan/30 px-2.5 py-0.5 rounded font-mono font-bold text-[10px]">${protocol}</span></td>
+        <td class="px-6 py-4 font-mono text-gray-300">${port}</td>
+        <td class="px-6 py-4 font-mono">${ip}</td>
+        <td class="px-6 py-4 text-gray-500">None</td>
+        <td class="px-6 py-4">${actionBadge}</td>
+        <td class="px-6 py-4"><input type="checkbox" checked class="w-4 h-4 accent-cyber-cyan bg-navy border-white/20"></td>
+        <td class="px-6 py-4 text-right"><button onclick="deleteRow(this)" class="text-gray-500 hover:text-cyber-red transition-colors"><i class="fa-solid fa-trash-can"></i></button></td>
+      `;
+      
+      tbody.appendChild(newTr);
+      closeRuleModal();
+      
+      // Reset form input values
+      document.getElementById('form-rule-name').value = '';
+      document.getElementById('form-port').value = '';
+      document.getElementById('form-ip').value = '';
+      
+      // Update terminal notification
+      const consoleLog = document.getElementById('live-incident-logs');
+      const time = new Date().toLocaleTimeString();
+      consoleLog.innerHTML += `<div>[${time}] [INFO] Custom rule added: ${name} (Port ${port} : ${action}).</div>`;
+    }
+
+    // Reboot Server simulation
+    function restartServer(name) {
+      if(confirm(`Send remote reboot command to node ${name}?`)) {
+        showAlert(`Reboot command dispatched. Node ${name} is initializing standard checks.`);
+        
+        // Add log entry
+        const consoleLog = document.getElementById('live-incident-logs');
+        const time = new Date().toLocaleTimeString();
+        consoleLog.innerHTML += `<div>[${time}] [WARNING] Remote reboot command dispatched to ${name}.</div>`;
+      }
+    }
+
+    // AI chat console: simulate interactive actions
+    function aiAction(type) {
+      const chatFeed = document.getElementById('chat-messages-container');
+      const time = new Date().toLocaleTimeString();
+      let userMsg = '';
+      let botMsg = '';
+      
+      if (type === 'analyze') {
+        userMsg = "Analyze system threats.";
+        botMsg = "Analyzing active networks... Threat nodes verified. Isolating SQL injection vector signature on Server-02. Security score remains stable at 94/100.";
+      } else if (type === 'firewall') {
+        userMsg = "Audit firewall status.";
+        botMsg = "Firewall online. 4 active block tables mapped (Port 445 blocked, SSH restricted, CN/KP geo-blocks active). Policy compliance audit score: 100%.";
+      } else if (type === 'vulnerability') {
+        userMsg = "Run vulnerability scan.";
+        botMsg = "Scanning system nodes... Memory logs audited. Server-03 reports degraded CPU parameters. Failover backup initialized. All other nodes secured.";
+      } else if (type === 'report') {
+        userMsg = "Generate threat reports.";
+        botMsg = "Compiling weekly threat report records... 12,847 block actions logged. Security score and compliance targets hit. CSV download file ready.";
+      }
+
+      appendMessage('user', userMsg);
+      
+      // Add typewriter simulation delay for bot reply
+      setTimeout(() => {
+        appendMessage('bot', botMsg);
+      }, 500);
+    }
+
+    function appendMessage(sender, text) {
+      const chatFeed = document.getElementById('chat-messages-container');
+      const time = new Date().toLocaleTimeString();
+      const div = document.createElement('div');
+      
+      if (sender === 'user') {
+        div.className = "flex gap-3 items-start max-w-lg ml-auto justify-end";
+        div.innerHTML = `
+          <div class="p-3 rounded-2xl bg-cyber-cyan/10 border border-cyber-cyan/20 text-xs text-right text-gray-200">
+            <p class="font-bold text-cyber-cyan font-poppins">System Admin</p>
+            <p>${text}</p>
+          </div>
+          <div class="w-8 h-8 rounded-lg bg-cyber-cyan/15 flex items-center justify-center flex-shrink-0 text-cyber-cyan font-bold font-poppins text-xs">
+            SA
+          </div>
+        `;
+      } else {
+        div.className = "flex gap-3 items-start max-w-lg";
+        div.innerHTML = `
+          <div class="w-8 h-8 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/20 flex items-center justify-center flex-shrink-0 text-cyber-cyan">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-navy-light/75 border border-navy-border/80 text-xs text-gray-300">
+            <p class="font-bold text-white flex items-center gap-1.5"><span class="w-1.5 h-1.5 bg-cyber-green rounded-full"></span> CyberShield AI Assistant</p>
+            <p>${text}</p>
+          </div>
+        `;
+      }
+      
+      chatFeed.appendChild(div);
+      chatFeed.scrollTop = chatFeed.scrollHeight;
+    }
+
+    // Text inputs submit to AI chatbot
+    function submitChat() {
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (text === '') return;
+      
+      appendMessage('user', text);
+      input.value = '';
+      
+      setTimeout(() => {
+        appendMessage('bot', "Processing security directive... Command validated. Analyzing network logs to formulate a decision response plan.");
+      }, 600);
+    }
+
+    // Suggest isolation approve click
+    function applyIsolate() {
+      showAlert('Isolate rule approved! Block policy for 198.51.100.0/24 has been pushed to active firewall rules.');
+      
+      const tbody = document.getElementById('rules-tbody');
+      const newTr = document.createElement('tr');
+      newTr.className = "hover:bg-white/5 transition-colors border-t border-navy-border/50";
+      newTr.innerHTML = `
+        <td class="px-6 py-4 font-bold text-white">AI-Isolate Block 198.51.100.0/24</td>
+        <td class="px-6 py-4"><span class="bg-cyber-cyan/10 text-cyber-cyan border border-cyber-cyan/30 px-2.5 py-0.5 rounded font-mono font-bold text-[10px]">ALL</span></td>
+        <td class="px-6 py-4 font-mono text-gray-300">Any</td>
+        <td class="px-6 py-4 font-mono">198.51.100.0/24</td>
+        <td class="px-6 py-4 text-gray-500">None</td>
+        <td class="px-6 py-4"><span class="bg-cyber-red/10 text-cyber-red border border-cyber-red/20 px-2 py-0.5 rounded text-[10px] font-bold">BLOCK</span></td>
+        <td class="px-6 py-4"><input type="checkbox" checked class="w-4 h-4 accent-cyber-cyan bg-navy border-white/20"></td>
+        <td class="px-6 py-4 text-right"><button onclick="deleteRow(this)" class="text-gray-500 hover:text-cyber-red transition-colors"><i class="fa-solid fa-trash-can"></i></button></td>
+      `;
+      tbody.appendChild(newTr);
+
+      // Add log entry
+      const consoleLog = document.getElementById('live-incident-logs');
+      const time = new Date().toLocaleTimeString();
+      consoleLog.innerHTML += `<div>[${time}] [INFO] AI Isolate policy activated: 198.51.100.0/24 blocked.</div>`;
+    }
+
+    // Reports Module: download mock CSV report file
+    function downloadCSVReport() {
+      const data = [
+        ["Report Timestamp", "Rule Target", "Incident Type", "Assigned Action", "Threat Level"],
+        ["2026-06-05 15:54:23", "Server-02", "SQL Injection", "Blocked", "Critical"],
+        ["2026-06-05 15:54:35", "Server-03", "CPU Degraded", "Log System Check", "Warning"],
+        ["2026-06-05 15:55:12", "Server-03", "DDoS Peak", "Rerouted Traffic", "High"],
+        ["2026-06-05 15:56:45", "Port 445", "SMB Scan", "Access Blocked", "High"],
+        ["2026-06-05 15:57:02", "198.51.100.4", "SSH Brute-Force", "IP Blocked", "High"]
+      ];
+
+      let csvContent = "data:text/csv;charset=utf-8,";
+      data.forEach(row => {
+        csvContent += row.join(",") + "\n";
+      });
+
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", "cybershield_incident_audit_report.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // ================= INITIALIZE CHARTS =================
+    let chartsInitialized = false;
+    let threatChart, trafficChart, pieChart;
+
+    function initCharts() {
+      if (chartsInitialized) return;
+      chartsInitialized = true;
+
+      // 1. 7-Day Threat Activity line chart
+      const ctxLine = document.getElementById('threatLineChart').getContext('2d');
+      threatChart = new Chart(ctxLine, {
+        type: 'line',
+        data: {
+          labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+          datasets: [{
+            label: 'System Intrusions Blocked',
+            data: [1240, 1580, 940, 2400, 1850, 1100, 1400],
+            borderColor: '#00F0FF',
+            backgroundColor: 'rgba(0, 240, 255, 0.1)',
+            fill: true,
+            tension: 0.4,
+            borderWidth: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              labels: { color: '#94A3B8', font: { family: 'Poppins', size: 11 } }
+            }
+          },
+          scales: {
+            x: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#94A3B8' } },
+            y: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#94A3B8' } }
+          }
+        }
+      });
+
+      // 2. Network Traffic bar chart
+      const ctxBar = document.getElementById('trafficBarChart').getContext('2d');
+      trafficChart = new Chart(ctxBar, {
+        type: 'bar',
+        data: {
+          labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00'],
+          datasets: [
+            {
+              label: 'Standard Traffic (Gbps)',
+              data: [15, 12, 38, 48, 62, 28],
+              backgroundColor: '#3B82F6'
+            },
+            {
+              label: 'Ingested Attack Volume (Gbps)',
+              data: [1.2, 0.8, 5.4, 8.2, 12.4, 3.1],
+              backgroundColor: '#FF0055'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              labels: { color: '#94A3B8', font: { family: 'Poppins', size: 11 } }
+            }
+          },
+          scales: {
+            x: { stacked: true, grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#94A3B8' } },
+            y: { stacked: true, grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#94A3B8' } }
+          }
+        }
+      });
+
+      // 3. Threat Type Distribution doughnut/pie chart
+      const ctxPie = document.getElementById('threatDoughnutChart').getContext('2d');
+      pieChart = new Chart(ctxPie, {
+        type: 'doughnut',
+        data: {
+          labels: ['Malware isolates', 'DDoS flood', 'SQL Injection', 'Brute Force'],
+          datasets: [{
+            data: [45, 25, 18, 12],
+            backgroundColor: ['#00F0FF', '#3B82F6', '#FF9F00', '#FF0055'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: '#94A3B8', font: { family: 'Poppins', size: 10 } }
+            }
+          }
+        }
+      });
+    }
+
+    // Auto-scroll chat feed on load
+    window.addEventListener('load', () => {
+      const chatFeed = document.getElementById('chat-messages-container');
+      chatFeed.scrollTop = chatFeed.scrollHeight;
+    });
+  </script>
+</body>
+</html>
